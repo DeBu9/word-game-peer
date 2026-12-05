@@ -25,10 +25,11 @@ export function createDictionary(words) {
      */
     nextWords(word) {
       const out = [];
+      const seen = new Set();
       for (let at = 0; at <= word.length; at += 1) {
         for (let code = 97; code <= 122; code += 1) {
           const grown = word.slice(0, at) + String.fromCharCode(code) + word.slice(at);
-          if (set.has(grown)) out.push(grown);
+          if (set.has(grown) && !seen.has(grown)) { seen.add(grown); out.push(grown); }
         }
       }
       return out;

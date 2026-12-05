@@ -5,7 +5,7 @@
 // always gives the same frame.
 import { SCREEN_PLAY, SCREEN_ROUND_OVER } from './game.js';
 
-const PLAY_GROWS = 5;
+const PLAY_GROWS = 3;
 const MAX_GROWS = 12;
 
 /** Of the ways to grow, the one whose best continuation keeps the vine alive longest (two steps of lookahead). */

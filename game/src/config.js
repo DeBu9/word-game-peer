@@ -22,9 +22,7 @@ export const RARE_LETTER_POINTS = {
 
 /** Seeds a round can start from: short, familiar, and full of branches. */
 export const SEEDS = [
-  'at', 'go', 'be', 'he', 'me', 'in', 'on', 'up', 'so', 'ox',
-  'pi', 'za', 'as', 'an', 'do', 'it', 'no', 'we', 'us', 'my',
-  'if', 'or', 'by', 'ad', 'lo', 'ma', 'pa', 'id', 'em', 'to', 'is',
+  'at', 'in', 'an',
 ];
 
 export const BEST_KEY = 'sprout-best-score';
