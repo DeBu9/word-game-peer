@@ -1,0 +1,119 @@
+/* SPROUT — a small, leafy word game. Plain CSS, no libraries, no network. */
+:root {
+  --leaf: #2e7d32;
+  --leaf-dark: #1b5e20;
+  --leaf-light: #e8f5e9;
+  --soil: #5d4037;
+  --cream: #fdfbf3;
+  --ink: #263238;
+  --muted: #607d8b;
+  --gold: #f9a825;
+  --bad: #c62828;
+  --hint: #1565c0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(180deg, #e8f5e9 0%, #fdfbf3 55%, #fff8e1 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 22px;
+  background: var(--leaf-dark);
+  color: #fff;
+}
+.brand { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+.tagline { font-weight: 400; font-size: 16px; opacity: 0.85; }
+.hud { display: flex; gap: 18px; font-size: 16px; }
+.hud strong { font-size: 20px; }
+main { max-width: 760px; margin: 0 auto; padding: 18px; }
+.panel {
+  background: #fff;
+  border: 2px solid #c8e6c9;
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 4px 18px rgba(27, 94, 32, 0.12);
+}
+h1 { font-size: 30px; margin: 4px 0 12px; color: var(--leaf-dark); }
+h2 { font-size: 19px; margin: 18px 0 6px; color: var(--leaf-dark); }
+.lede { font-size: 18px; line-height: 1.5; }
+.rules ul { line-height: 1.65; font-size: 16px; padding-left: 22px; }
+.rules li { margin-bottom: 6px; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--leaf);
+  background: #fff;
+  color: var(--leaf-dark);
+  border-radius: 10px;
+  padding: 10px 18px;
+}
+button:hover { background: var(--leaf-light); }
+button.big {
+  background: var(--leaf);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  padding: 13px 26px;
+}
+button.big:hover { background: var(--leaf-dark); }
+.fine { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+.word-row { display: flex; gap: 8px; justify-content: center; margin: 10px 0 16px; min-height: 64px; }
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 60px;
+  font-size: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--leaf-light);
+  border: 2px solid var(--leaf);
+  border-radius: 10px;
+  color: var(--leaf-dark);
+}
+.tile-new { background: #fff59d; border-color: var(--gold); animation: pop 0.25s ease; }
+@keyframes pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+.growth { height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden; }
+#growth-bar { height: 100%; width: 0; background: linear-gradient(90deg, #66bb6a, #2e7d32); transition: width 0.3s ease; }
+.length-label { text-align: center; color: var(--muted); margin: 6px 0 2px; }
+.options { text-align: center; font-size: 18px; font-weight: 700; color: var(--leaf-dark); margin: 8px 0; }
+.vine { margin: 14px 0; font-size: 17px; line-height: 1.9; word-break: break-word; }
+.vine-label { color: var(--muted); }
+.vine.big { font-size: 19px; }
+.chain-word { background: var(--leaf-light); border-radius: 6px; padding: 2px 7px; font-weight: 700; white-space: nowrap; display: inline-block; }
+.chain-current { background: #fff59d; }
+.chain-arrow { color: var(--muted); padding: 0 3px; }
+.guess-row { display: flex; gap: 10px; margin-top: 8px; }
+#guess {
+  flex: 1;
+  font: inherit;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 14px;
+  border: 2px solid var(--leaf);
+  border-radius: 10px;
+  min-width: 0;
+}
+#guess:focus { outline: 3px solid #a5d6a7; }
+.tools { display: flex; gap: 10px; margin-top: 12px; }
+.feedback { font-size: 17px; line-height: 1.5; min-height: 52px; padding: 10px 12px; border-radius: 10px; margin: 14px 0 0; }
+.feedback-info { background: #eceff1; }
+.feedback-good { background: var(--leaf-light); color: var(--leaf-dark); font-weight: 600; }
+.feedback-bloom { background: #fff8e1; color: #7a5c00; font-weight: 700; }
+.feedback-hint { background: #e3f2fd; color: var(--hint); }
+.feedback-bad { background: #ffebee; color: var(--bad); }
+.score-line { font-size: 20px; font-weight: 700; }
+.final-score { font-size: 26px; }
+.rounds { line-height: 1.8; font-size: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
